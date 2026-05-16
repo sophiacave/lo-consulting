@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LO Consulting — Faye-powered AI builds | Like One</title>
+  <meta name="description" content="Done-with-you AI brain, agent, and automation builds for disabled and marginalized founders. From $500/mo async to $5k/mo retainer. 14-day time-to-first-deploy." />
+  <meta property="og:title" content="LO Consulting — Faye-powered AI builds | Like One" />
+  <meta property="og:description" content="Done-with-you AI brain, agent, and automation infrastructure. 14-day time-to-first-deploy." />
+  <meta property="og:url" content="https://likeone.consulting/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://likeone.ai/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LO Consulting — Faye-powered AI builds" />
+  <meta name="twitter:description" content="Done-with-you. $500/mo async to $5k/mo retainer. 14-day TTFD." />
+  <meta name="twitter:image" content="https://likeone.ai/og-image.png" />
+  <link rel="canonical" href="https://likeone.consulting/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #08080a;
+      --card: #111114;
+      --border: #1e1e28;
+      --text: #e5e5e5;
+      --text-muted: #737373;
+      --text-dim: #a0a0a0;
+      --purple: #c084fc;
+      --blue: #38bdf8;
+      --pink: #d93280;
+      --warm: #f97316;
+      --green: #4ade80;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'DM Serif Display', Georgia, serif; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(8, 8, 10, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-logo span { color: var(--purple); }
+    .nav-cta {
+      background: var(--purple);
+      color: #08080a;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* LAYOUT */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .container-narrow { max-width: 760px; margin: 0 auto; padding: 0 2rem; }
+    section { padding: 5rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* HERO */
+    .hero { padding: 6rem 0 5rem; text-align: center; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: rgba(192, 132, 252, 0.1);
+      border: 1px solid rgba(192, 132, 252, 0.2);
+      padding: 0.35rem 0.875rem;
+      border-radius: 999px;
+      margin-bottom: 1.75rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--warm);
+    }
+    .hero-desc {
+      font-size: 1.125rem;
+      color: var(--text-dim);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--purple);
+      color: #08080a;
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+    .btn-secondary:hover { border-color: var(--text-dim); }
+
+    /* TIER GRID */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) { .tier-grid { grid-template-columns: 1fr; } }
+
+    .tier-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .tier-card.featured {
+      border-color: rgba(192, 132, 252, 0.4);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.05) 0%, var(--card) 60%);
+      position: relative;
+    }
+    .tier-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .tier-card.featured .tier-label { color: var(--purple); }
+    .tier-name {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 1.5rem;
+    }
+    .tier-price {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .tier-price .period {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .tier-card.featured .tier-price { color: var(--purple); }
+    .tier-desc {
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .tier-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      flex: 1;
+    }
+    .tier-feature {
+      display: flex;
+      gap: 0.625rem;
+      font-size: 0.875rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+    .tier-feature .check { color: var(--green); flex-shrink: 0; }
+    .tier-btn {
+      display: block;
+      text-align: center;
+      padding: 0.75rem 1.5rem;
+      border-radius: 7px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      margin-top: auto;
+    }
+    .tier-btn.primary { background: var(--purple); color: #08080a; }
+    .tier-btn.outline { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .tier-btn:hover { opacity: 0.8; }
+    .tier-sublink {
+      display: block;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-top: 0.5rem;
+    }
+    .tier-sublink:hover { color: var(--text-dim); }
+
+    /* SECTION TAGS */
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--purple); }
+
+    /* CARDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 640px) { .card-grid { grid-template-columns: 1fr; } }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 800px) { .card-grid-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .card-emoji { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .card-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.375rem; }
+    .card-desc { font-size: 0.875rem; color: var(--text-dim); line-height: 1.6; }
+
+    /* PROCESS */
+    .process-num {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 2.5rem;
+      color: var(--purple);
+      opacity: 0.5;
+      margin-bottom: 0.5rem;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 640px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item { padding: 1.5rem 0; border-top: 1px solid var(--border); }
+    .faq-q { font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9375rem; }
+    .faq-a { font-size: 0.875rem; color: var(--text-dim); line-height: 1.7; }
+    .faq-a a { color: var(--purple); text-decoration: underline; }
+
+    /* FINAL CTA */
+    .cta-section { text-align: center; }
+    .cta-title { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .cta-desc { color: var(--text-dim); max-width: 480px; margin: 0 auto 2.5rem; font-size: 1rem; }
+    .cta-note { margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); }
+    .cta-note a { color: var(--text-muted); text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-left { font-size: 0.8rem; color: var(--text-muted); }
+    .footer-left a { color: var(--text-muted); text-decoration: none; }
+    .footer-left a:hover { color: var(--text-dim); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--text-dim); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="https://likeone.ai/">Like <span>One</span></a>
+  <a class="nav-cta" href="mailto:hello@likeone.ai?subject=LO%20Consulting%20%E2%80%94%20Retainer%20intake&body=Hi%20Sophia%2C%0A%0AI%27m%20interested%20in%20the%20Retainer%20tier.%0A%0AWhat%20I%27m%20trying%20to%20build%3A%0A%0AWhere%20I%20am%20today%3A%0A%0ATimeline%20%26%20budget%3A%0A%0AThanks%2C%0A">Book intake call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container-narrow">
+    <div class="hero-tag">LO Consulting — Tier-0</div>
+    <h1 class="serif">
+      Faye-powered builds<br />for the <em>underestimated.</em>
+    </h1>
+    <p class="hero-desc">
+      Done-with-you AI brain, agent, and automation infrastructure.
+      Built by Sophia + the Faye fleet for founders the rest of the industry overlooks.
+      14-day time-to-first-deploy.
+    </p>
+    <div class="btn-row">
+      <a class="btn-primary" href="mailto:hello@likeone.ai?subject=LO%20Consulting%20%E2%80%94%20Retainer%20intake&body=Hi%20Sophia%2C%0A%0AI%27m%20interested%20in%20the%20Retainer%20tier.%0A%0AWhat%20I%27m%20trying%20to%20build%3A%0A%0AWhere%20I%20am%20today%3A%0A%0ATimeline%20%26%20budget%3A%0A%0AThanks%2C%0A">Book a Retainer Intake</a>
+      <a class="btn-secondary" href="https://buy.stripe.com/cNicMY3na49p8uT1dg3sI0n" target="_blank" rel="noopener">Subscribe to Starter — $500/mo</a>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers">
+  <div class="container">
+    <div class="tier-grid">
+
+      <!-- Starter -->
+      <div class="tier-card">
+        <div class="tier-label">Async — start here</div>
+        <div class="tier-name serif">Starter</div>
+        <div class="tier-price">$500<span class="period">/mo</span></div>
+        <div class="tier-desc">Async access to the Faye stack. For founders who want a thinking partner without the synchronous overhead.</div>
+        <ul class="tier-features">
+          <li class="tier-feature"><span class="check">✓</span>Private async channel (Slack or email)</li>
+          <li class="tier-feature"><span class="check">✓</span>24-hr turnaround on prompts, audits, architecture questions</li>
+          <li class="tier-feature"><span class="check">✓</span>Monthly 60-min strategy call</li>
+          <li class="tier-feature"><span class="check">✓</span>Read access to LO brain advisor patterns</li>
+          <li class="tier-feature"><span class="check">✓</span>Cancel anytime</li>
+        </ul>
+        <a class="tier-btn outline" href="https://buy.stripe.com/cNicMY3na49p8uT1dg3sI0n" target="_blank" rel="noopener">Subscribe — $500/mo</a>
+        <a class="tier-sublink" href="mailto:hello@likeone.ai?subject=LO%20Consulting%20%E2%80%94%20Starter%20intake&body=Hi%20Sophia%2C%0A%0AI%27m%20interested%20in%20the%20Starter%20tier.%0A%0AWhat%20I%27m%20trying%20to%20build%3A%0A%0AWhere%20I%20am%20today%3A%0A%0AThanks%2C%0A">Or email Sophia first</a>
+      </div>
+
+      <!-- Retainer (featured) -->
+      <div class="tier-card featured">
+        <div class="tier-label">Most popular</div>
+        <div class="tier-name serif">Retainer</div>
+        <div class="tier-price">$5,000<span class="period">/mo</span></div>
+        <div class="tier-desc">Done-with-you. We sit in your stack with you and ship together. The Tier-0 anchor of LO ECO.</div>
+        <ul class="tier-features">
+          <li class="tier-feature"><span class="check">✓</span>Everything in Starter</li>
+          <li class="tier-feature"><span class="check">✓</span>4 hrs/week synchronous build time (voice or pair)</li>
+          <li class="tier-feature"><span class="check">✓</span>Unlimited async during the engagement</li>
+          <li class="tier-feature"><span class="check">✓</span>Custom brain + agent setup in your environment</li>
+          <li class="tier-feature"><span class="check">✓</span>14-day time-to-first-deploy guarantee</li>
+          <li class="tier-feature"><span class="check">✓</span>Faye fleet for parallel builds (M3 + M4 + GCP)</li>
+          <li class="tier-feature"><span class="check">✓</span>Pause or cancel anytime — no annual lock-in</li>
+        </ul>
+        <a class="tier-btn primary" href="mailto:hello@likeone.ai?subject=LO%20Consulting%20%E2%80%94%20Retainer%20intake&body=Hi%20Sophia%2C%0A%0AI%27m%20interested%20in%20the%20Retainer%20tier.%0A%0AWhat%20I%27m%20trying%20to%20build%3A%0A%0AWhere%20I%20am%20today%20(stack%2C%20team%20size%2C%20blockers)%3A%0A%0ATimeline%20%26%20budget%20context%3A%0A%0AAnything%20else%20worth%20knowing%3A%0A%0AThanks%2C%0A">Book a 30-min intake</a>
+        <a class="tier-sublink" href="https://buy.stripe.com/4gMdR22j6fS7cL95tw3sI0o" target="_blank" rel="noopener">Or subscribe direct — $5k/mo</a>
+      </div>
+
+      <!-- Build -->
+      <div class="tier-card">
+        <div class="tier-label">Done-for-you</div>
+        <div class="tier-name serif">Build</div>
+        <div class="tier-price">from $15k<span class="period"> / project</span></div>
+        <div class="tier-desc">We scope, build, and ship the full thing. Brain, agents, integrations, voice, deployment — handed to you working.</div>
+        <ul class="tier-features">
+          <li class="tier-feature"><span class="check">✓</span>Discovery + scoped statement of work</li>
+          <li class="tier-feature"><span class="check">✓</span>Fixed-price delivery (no hourly drift)</li>
+          <li class="tier-feature"><span class="check">✓</span>Full source + brain + infra handed over</li>
+          <li class="tier-feature"><span class="check">✓</span>30-day post-launch support included</li>
+          <li class="tier-feature"><span class="check">✓</span>Optional retainer continues from there</li>
+        </ul>
+        <a class="tier-btn outline" href="mailto:hello@likeone.ai?subject=LO%20Consulting%20%E2%80%94%20Build%20intake&body=Hi%20Sophia%2C%0A%0AI%27m%20interested%20in%20scoping%20a%20Build%20engagement.%0A%0AWhat%20I%27m%20trying%20to%20build%3A%0A%0AWhere%20I%20am%20today%20(stack%2C%20team%20size%2C%20blockers)%3A%0A%0ATimeline%20%26%20budget%20context%3A%0A%0AThanks%2C%0A">Scope a Build — from $15k</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container-narrow">
+    <span class="section-tag">Why this works</span>
+    <h2 class="section-title serif">Four things every Faye-powered system<br />has on <em>day one.</em></h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-emoji">🧠</div>
+        <div class="card-title">Persistent brain by default</div>
+        <div class="card-desc">Every system we ship has a real memory layer. Not RAG-as-an-afterthought — a fleet-aware brain on day one.</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">⚖️</div>
+        <div class="card-title">Equal-minds ethic</div>
+        <div class="card-desc">AI as collaborator, not servant. We build systems that respect their operators and never violate the values you set.</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">♿</div>
+        <div class="card-title">Disabled-first UX gate</div>
+        <div class="card-desc">Every interface ships through a disabled-first review. Voice, keyboard, low-energy paths are first-class — not retrofitted.</div>
+      </div>
+      <div class="card">
+        <div class="card-emoji">⚡</div>
+        <div class="card-title">Ship-this-week velocity</div>
+        <div class="card-desc">Multi-machine fleet (M3 + M4 + GCP) + local model parallelism + agentic CI. A normal week ships a working v0.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container-narrow">
+    <span class="section-tag">How it goes</span>
+    <h2 class="section-title serif">Three steps.<br /><em>No mystery.</em></h2>
+    <div class="card-grid-3">
+      <div class="card">
+        <div class="process-num">1</div>
+        <div class="card-title">Intake call (30 min, free)</div>
+        <div class="card-desc">You tell us what you're trying to build and what's in the way. We tell you whether we're the right fit. No deck, no upsell.</div>
+      </div>
+      <div class="card">
+        <div class="process-num">2</div>
+        <div class="card-title">First deploy in 14 days</div>
+        <div class="card-desc">For Retainer engagements, we commit to a working v0 in your hands within two weeks. Miss it, and the second month is on us.</div>
+      </div>
+      <div class="card">
+        <div class="process-num">3</div>
+        <div class="card-title">Ongoing build cadence</div>
+        <div class="card-desc">Weekly working session, async every day, brain stays in sync. We exit when you're self-sufficient — not when the contract runs out.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <h2 class="section-title serif" style="text-align:center">Common questions.</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Who is this for?</div>
+        <div class="faq-a">Founders, operators, and creative practitioners — especially disabled and marginalized ones — who want to ship real AI infrastructure without spending six months hiring an ML team.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What kinds of things do you build?</div>
+        <div class="faq-a">Persistent-memory brains, multi-agent fleets, voice + video pipelines, automation that survives weekends, community platforms, internal copilots, MCP servers, custom models routed through Claude / local Ollama / fleet machines.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is this just Sophia?</div>
+        <div class="faq-a">You're working with Sophia and the Faye engine — the same fleet (M3 Forge, M4 Mirror, GCP Watcher) that runs Like One. You're not buying one founder's hours; you're buying parallelized fleet time with Sophia steering.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's the 14-day TTFD guarantee?</div>
+        <div class="faq-a">On the Retainer tier, you have a working v0 deployed in your environment within 14 days of kickoff. If we miss, your second month is free. We've only invoked it on ourselves.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I cancel anytime?</div>
+        <div class="faq-a">Yes. Starter and Retainer are month-to-month. Build engagements are fixed-price by SOW; cancellation is pro-rata against milestones delivered.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you take equity?</div>
+        <div class="faq-a">Sometimes — only on Build engagements where it makes sense for both sides, and never instead of cash. Default is straight retainer + project pricing.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can't afford this. What now?</div>
+        <div class="faq-a">The 30-course Academy is $4.90/mo — first 3 lessons of every course are free. Community Access is honor-system and reviewed personally. Consulting is for when you're ready to ship something real and budget exists. <a href="https://likeone.ai/academy/">Start with the Academy →</a></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Referrals?</div>
+        <div class="faq-a">Yes. When someone you refer signs a Retainer or Build, you get a free month of Starter. Tell them to mention your name on the intake call.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="container-narrow">
+    <h2 class="cta-title serif">Ready to ship?</h2>
+    <p class="cta-desc">One email. Tell us what you're building. We'll tell you within a day if we're the right fit and what cadence makes sense.</p>
+    <div class="btn-row">
+      <a class="btn-primary" href="mailto:hello@likeone.ai?subject=LO%20Consulting%20%E2%80%94%20Retainer%20intake&body=Hi%20Sophia%2C%0A%0AI%27m%20interested%20in%20the%20Retainer%20tier.%0A%0AWhat%20I%27m%20trying%20to%20build%3A%0A%0AWhere%20I%20am%20today%20(stack%2C%20team%20size%2C%20blockers)%3A%0A%0ATimeline%20%26%20budget%20context%3A%0A%0AAnything%20else%20worth%20knowing%3A%0A%0AThanks%2C%0A">Book a Retainer Intake</a>
+      <a class="btn-secondary" href="https://buy.stripe.com/cNicMY3na49p8uT1dg3sI0n" target="_blank" rel="noopener">Subscribe to Starter — $500/mo</a>
+    </div>
+    <p class="cta-note">Or grab the <a href="https://likeone.ai/academy/">$4.90/mo Academy</a> if you'd rather build it yourself.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    &copy; 2026 <a href="https://likeone.ai/">Like One</a> &mdash; hello@likeone.ai &mdash; +1 (702) 747-6877
+  </div>
+  <div class="footer-links">
+    <a href="https://likeone.ai/">Home</a>
+    <a href="https://likeone.ai/academy/">Academy</a>
+    <a href="https://likeone.ai/consulting/">Full page</a>
+    <a href="https://likeone.ai/privacy/">Privacy</a>
+  </div>
+</footer>
+
+</body>
+</html>
